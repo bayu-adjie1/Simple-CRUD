@@ -44,18 +44,19 @@
             placeholder="Search"
             type="text"
             name="search"
+            id="search"
             autocomplete="off"
           />
         </div>
         <div class="button">
-          <a class="add" href="apps/tambah.php">Add Employ</a>
+          <a class="add" href="apps/insert.php">Add Employ</a>
           <a class="logout" href="apps/logout.php">Logout</a>
         </div>
       </nav>
       <!-- End Navigation -->
 
       <!-- Main  -->
-      <main>
+      <main id="main">
         <table border="1" cellpadding="10" cellspacing="0">
           <thead>
             <tr>
@@ -70,7 +71,15 @@
             </tr>
           </thead>
 
-          <!-- Cetak Data Dari Database -->
+          <!-- Cek Kalau Data Kosong -->
+          <?php if(empty($result)): ?>
+            <tr>
+              <td colspan="8" class="message-container">
+                <h3 class="message">Data Tidak Tersedia</h3>
+              </td>
+            </tr>
+            <?php endif;?>
+            <!-- Cetak Data Dari Database -->
           <?php 
             $id = 0;
             foreach($result as $row): 
@@ -96,5 +105,6 @@
       </main>
       <!-- End Main -->
     </div>
+    <script src="Assets/Js/ajax.js"></script>
   </body>
 </html>

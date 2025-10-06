@@ -24,8 +24,10 @@
 
     if ($user){
       if(password_verify($pass, $user['password'])){
+        if(isset($_POST['remember'])){
+          setcookie('access', 'true', time() + 600, '/');
+        }
         $_SESSION['access'] = true;
-        setcookie('access', 'true', time() + 600, '/');
         // $_SESSION['username'] = $user['username'];
         echo "<script>
             window.location.href = '../index.php';

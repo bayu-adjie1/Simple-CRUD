@@ -1,6 +1,6 @@
 <?php
     session_start();
-    require_once __DIR__ . '/database/db.php';
+    require_once __DIR__ . '/../database/db.php';
 
     if(!isset($_SESSION['access']) && $_SESSION['access'] !== true){
         echo "<script>
